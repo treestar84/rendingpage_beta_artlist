@@ -34,18 +34,20 @@
     border-bottom: 1px solid #222;
 }
 
-.table th {
+.table thead th {
     font-size: 1.1rem;
     color: #888;
     font-weight: 500;
 }
 
+.table tbody th,
 .table td {
+    font-weight: 400;
     font-size: 1.1rem;
     color: #ccc;
 }
 
-.table tr:last-child td {
+.table tbody tr:last-child > * {
     border-bottom: none;
 }
 
@@ -58,4 +60,55 @@
 .table th.highlight {
     color: var(--primary) !important;
     font-size: 1.25rem;
+}
+@media (max-width: 680px) {
+    .section {
+        padding: 4rem 1rem;
+    }
+
+    .title {
+        margin-bottom: 1.5rem;
+        font-size: 1.875rem;
+    }
+
+    .tableWrapper {
+        border-radius: 16px;
+    }
+
+    .table {
+        min-width: 0;
+        table-layout: fixed;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.875rem 0.375rem;
+        line-height: 1.4;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+
+    .table thead th,
+    .table tbody th,
+    .table td,
+    .table th.highlight {
+        font-size: 0.875rem;
+    }
+
+    .table tr > :first-child {
+        width: 34%;
+        padding-inline-start: 0.75rem;
+        text-align: start;
+    }
+
+    .table thead th,
+    .table tbody th {
+        color: var(--foreground);
+        font-weight: 600;
+    }
+
+    .table .highlight,
+    .table th.highlight {
+        color: #ff7da9 !important;
+    }
 }
